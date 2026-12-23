@@ -1,0 +1,74 @@
+{
+  "brand": "UndoWeb event",
+  "networks": [
+    {
+      "name": "event_provider",
+      "front_man": "provider_assistant",
+      "hocon": "./event_provider.network.json",
+      "description": "Read provider facts and verify reservations.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What is the service capable of?",
+        "Read the current transaction or public provider facts.",
+        "Show me a recovery plan."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "event_provider",
+    "front_man": "provider_assistant",
+    "available": false,
+    "reason": "Browser site actions are available."
+  },
+  "theme": {
+    "primary": "#087d7b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "event_provider",
+        "front_man": "provider_assistant",
+        "aliases": [
+          "event_provider",
+          "provider_assistant"
+        ],
+        "url": "event_provider"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./peer-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_provider",
+      "check_status"
+    ]
+  }
+}

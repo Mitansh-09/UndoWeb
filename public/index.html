@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>UndoWeb · Recovery console</title>
+    <link
+      rel="preload"
+      href="/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="console">
+    <header>
+      <div class="bar">
+        <a class="brand" href="#workspace"
+          ><img src="/favicon.svg" width="37" alt="" />UndoWeb</a
+        >
+        <nav>
+          <a href="#workspace">Trip overview</a><a href="#activity">Activity</a
+          ><a href="#assistant">Assistant</a>
+        </nav>
+        <button id="docs" class="secondary" data-icon="code-xml">
+          Developer tools
+        </button>
+      </div>
+    </header>
+    <main id="workspace">
+      <section class="ticket" aria-label="Simulated trip">
+        <div class="journey">
+          <div class="kicker">Trip recovery demo</div>
+          <h1>San Francisco</h1>
+          <p class="meta">2 nights <i></i> 3 bookings <i></i> $324 planned</p>
+        </div>
+        <div class="print" aria-hidden="true"></div>
+        <div class="stub" aria-hidden="true">
+          <b>SFO</b>
+          <div></div>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Bookings</h2>
+            <span id="overall" role="status"></span>
+          </div>
+          <div id="steps"></div>
+          <div class="summary">
+            <div>Confirmed <b id="confirmed"></b></div>
+            <div>Unresolved <b id="unknown"></b></div>
+            <div>Recovered <b id="refund"></b></div>
+          </div>
+        </section>
+        <section class="panel recovery">
+          <div class="panel-head">
+            <h2>Trip recovery</h2>
+          </div>
+          <div id="plan" aria-live="polite"></div>
+          <div class="stack">
+            <button id="start" data-icon="play">Simulate a failure</button>
+            <button id="normal" class="secondary">Run without failures</button>
+            <button id="reset" data-icon="refresh-cw" hidden>
+              Start another trip
+            </button>
+            <button id="reconcile" data-icon="scan-search">
+              Check booking status</button
+            ><button id="recover" data-icon="undo-2">
+              Review cancellations</button
+            ><button id="replace" class="secondary" data-icon="ticket">
+              Review gallery alternative</button
+            ><button id="export" class="secondary" data-icon="download">
+              Download receipt
+            </button>
+          </div>
+          <label class="upload" data-icon="file-check-2"
+            >Verify a saved receipt<input
+              type="file"
+              id="verify"
+              accept=".json"
+          /></label>
+          <p id="verify-result" role="status"></p>
+        </section>
+      </div>
+      <section class="panel activity" id="activity">
+        <div class="panel-head">
+          <h2>Activity log</h2>
+          <span id="tx"></span>
+          <button class="link" id="toggle-log">Show all events</button>
+        </div>
+        <div id="events"></div>
+      </section>
+      <section id="assistant" class="panel assistant">
+        <h2>Trip assistant</h2>
+        <p>
+          Ask “What happened to my shuttle?” or “How can I keep this trip?” Your
+          chosen AI provider receives the chat and tool results. The demo works
+          without a key.
+        </p>
+        <p id="assistant-status" role="status">Connecting…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+      <footer>
+        UndoWeb · Open Agentic Web
+        <a href="/agent-manifest.json">Agent manifest ↗</a>
+      </footer>
+    </main>
+    <dialog id="review">
+      <form method="dialog">
+        <h2 id="review-title"></h2>
+        <p id="review-details"></p>
+        <div class="row">
+          <button class="secondary" value="decline" autofocus>Go back</button
+          ><button id="review-approve" value="approve"></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="kit">
+      <form method="dialog">
+        <div class="panel-head">
+          <h2>Developer tools</h2>
+          <button class="secondary">Close</button>
+        </div>
+      </form>
+      <p>
+        Use the same recovery engine in a browser app. Each provider adapter
+        implements create, status and cancel. A missing response pauses recovery
+        until the provider verifies the outcome.
+      </p>
+      <a href="/recovery.js" download="undoweb.js">Download JavaScript SDK ↓</a>
+      <pre>
+import { RecoveryEngine, browserStore,
+  httpAdapter } from './undoweb.js'
+
+const engine = new RecoveryEngine({
+  services, adapters, store: browserStore()
+})
+await engine.reconcile()
+const plan = engine.plan()</pre>
+      <p>
+        Review the plan with the user before calling recover. The receipt
+        checksum detects edits. A live provider check verifies current
+        reservation status.
+      </p>
+      <a href="/undoweb.network.json">View network JSON ↗</a> ·
+      <a href="/agent-manifest.json">Manifest ↗</a>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </body>
+</html>

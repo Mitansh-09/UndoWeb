@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hotel_provider",
+      "front_man": "provider_assistant",
+      "aliases": [
+        "hotel_provider",
+        "provider_assistant"
+      ],
+      "url": "hotel_provider"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

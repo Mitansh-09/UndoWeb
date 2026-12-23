@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "undoweb",
+      "front_man": "recovery_coordinator",
+      "aliases": [
+        "undoweb",
+        "recovery_coordinator"
+      ],
+      "url": "undoweb"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

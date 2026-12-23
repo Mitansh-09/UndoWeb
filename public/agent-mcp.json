@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "undoweb",
+  "front_man": "recovery_coordinator",
+  "available": false,
+  "reason": "Browser site actions are available."
+}

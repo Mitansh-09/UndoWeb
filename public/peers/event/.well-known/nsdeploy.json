@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "event_provider",
+      "front_man": "provider_assistant",
+      "aliases": [
+        "event_provider",
+        "provider_assistant"
+      ],
+      "url": "event_provider"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

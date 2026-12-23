@@ -1,0 +1,81 @@
+{
+  "brand": "UndoWeb",
+  "networks": [
+    {
+      "name": "undoweb",
+      "front_man": "recovery_coordinator",
+      "hocon": "./undoweb.network.json",
+      "description": "Coordinate and recover simulated cross-site reservations.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What is the service capable of?",
+        "Read the current transaction or public provider facts.",
+        "Show me a recovery plan."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://localhost:8082",
+    "http://localhost:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "undoweb",
+    "front_man": "recovery_coordinator",
+    "available": false,
+    "reason": "Browser site actions are available."
+  },
+  "theme": {
+    "primary": "#087d7b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "undoweb",
+        "front_man": "recovery_coordinator",
+        "aliases": [
+          "undoweb",
+          "recovery_coordinator"
+        ],
+        "url": "undoweb"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_transaction",
+      "start_demo",
+      "reconcile",
+      "recover",
+      "replace_event"
+    ]
+  }
+}

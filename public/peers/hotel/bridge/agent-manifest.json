@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "hotel_provider"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

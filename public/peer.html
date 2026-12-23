@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>UndoWeb Partner</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><span class="mark">↗</span><span id="name">Partner service</span></a
+      ><span class="tag">INDEPENDENT PROVIDER · DEMO</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">OPEN AGENTIC WEB PARTNER</div>
+          <h1 id="title">Reservation service</h1>
+          <p>
+            Check a provider-owned reservation using its request identifier.
+          </p>
+        </div>
+      </div>
+      <section class="panel">
+        <h2>Reservation lookup</h2>
+        <form id="lookup">
+          <label for="request">Request identifier</label><br /><input
+            id="request"
+            required
+            placeholder="Reservation UUID"
+            style="
+              width: 100%;
+              max-width: 500px;
+              padding: 12px;
+              margin: 12px 0;
+              border: 1px solid #c5d8d3;
+              border-radius: 7px;
+            "
+          /><button>Verify status</button>
+        </form>
+        <pre id="result" style="white-space: pre-wrap"></pre>
+      </section>
+      <section class="panel assistant">
+        <h2>Partner agent</h2>
+        <p id="assistant-status" role="status">Connecting runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/peer.js"></script>
+    <script type="module" src="/site.js"></script>
+  </body>
+</html>
