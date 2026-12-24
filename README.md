@@ -1,4 +1,9 @@
 # UndoWeb
+
+[Try UndoWeb](https://undoweb.mitansh-09.workers.dev/) · [Agent manifest](https://undoweb.mitansh-09.workers.dev/agent-manifest.json) · [Network](https://undoweb.mitansh-09.workers.dev/undoweb.network.json)
+
+The public trip assistant uses Llama 3.1 8B Instruct Fast through Cloudflare Workers AI. Try **Simulate a failure**, then ask **What happened to my hotel, shuttle and event?** The shared demo allows 100 inference calls per UTC day, subject to Cloudflare availability. One chat turn can make several calls. The booking controls work independently. All reservations are fictional.
+
 A browser-native recovery console and SDK for simulated transactions across independent agentic websites.
 
 ## Run locally
@@ -14,25 +19,31 @@ Open http://localhost:8080. The hotel, transport, and event agents each run on a
 - `public/recovery.js` is the dependency-free browser coordinator, also packaged in `sdk/index.js`. Demonstrated providers are synthetic.
 - `server.mjs` hosts four independent origins and durable demo-provider records in `.data`. In production, deploy individual provider processes with individual persistent volumes.
 - `public/agent-manifest.json`, `public/undoweb.network.json` and the official browser runtime publish a Neuro SAN-compatible site. Provider networks are in `public/peers/`.
-- Actual model-powered agents use your own model key, entered in the browser runtime settings. The default router is Mozilla Otari. No model key is needed for the deterministic recovery console.
+- Local model-powered agents use your own model key, entered in the browser runtime settings. The default router is Mozilla Otari. No model key is needed for the deterministic recovery console.
 - Service actions are real demo state changes. The mixed scenario deliberately returns a gateway timeout for the transport request *after* persistence and rejects event availability. Status reconciliation checks the provider before cancellation.
 - Stable UUID request IDs prevent duplicate reservation effects. Cancellation is idempotent. Recovery is version-bound and user-approved; a failed cancellation response is treated as unknown.
 - Exported receipts include a SHA-256 checksum. The checksum detects accidental edits, and anyone can recompute it. It is not a cryptographic signature or proof of provider identity.
 - The demo does not connect to real booking/payment services or promise atomic multi-provider commits.
 
-## Deploy publicly
-Deploy four Node.js services using this source. Each service needs its own HTTPS URL and persistent writable DATA_DIR. Set SITE_KIND to main, hotel, transport or event. Set MAIN_ORIGIN to the exact public HTTPS console origin, and PEER_ORIGINS to a JSON object with keys hotel, transport and event and their exact HTTPS origins. All four deployments must use the same URL configuration. The host sets PORT. Build using `node generate.mjs` once the origins are known, then use `npm start`. Do not include secrets in the frontend or manifests.
+## Public deployment
 
-Example environment:
+The four HTTPS Workers use separate SQLite-backed Durable Objects. The main Worker accesses inference through the AI binding. No model credential is shipped to the browser. The provider sites support optional visitor keys. The build generates deployment-specific manifests and bundles in the ignored .cloud directory.
+
+To reproduce on your own Cloudflare account, authenticate Wrangler, set WORKERS_DOMAIN to your workers.dev subdomain, then run these commands from the repository root.
 
 ```sh
-MAIN_ORIGIN=https://console.example.com
-PEER_ORIGINS='{"hotel":"https://hotel.example.com","transport":"https://transport.example.com","event":"https://event.example.com"}'
-SITE_KIND=main
-DATA_DIR=/data
+node deploy.mjs
+npx wrangler@4.177.0 deploy -c .cloud/hotel.json
+npx wrangler@4.177.0 deploy -c .cloud/transport.json
+npx wrangler@4.177.0 deploy -c .cloud/event.json
+npx wrangler@4.177.0 deploy -c .cloud/main.json
 ```
 
-The generator publishes manifests, resolved networks and discovery documents using the official network builder. Verify deployment and run `node conformance/check_site.mjs https://YOUR_PUBLIC_SITE` from the official hackathon repository with a valid conformance model key. Public deployment and real-model conformance still require hosting and credentials.
+Run the organizer's check from [Cognizant’s agentic-web repository](https://github.com/cognizant-ai-labs/agentic-web).
+
+```sh
+node conformance/check_site.mjs https://undoweb.mitansh-09.workers.dev/
+```
 
 ## Test
 ```sh

@@ -31,8 +31,9 @@ try {
       return original(reviewed);
     };
   }
-  status.textContent =
-    "Browser runtime ready. Configure your model in the agent settings.";
+  status.textContent = runtime.publisherFundedLLM
+    ? "Llama 3.1 · Cloudflare Workers AI · No key needed"
+    : "Browser runtime ready. Configure your model in the agent settings.";
 } catch (error) {
   console.error(error);
   status.textContent =
