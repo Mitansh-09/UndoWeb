@@ -1,4 +1,4 @@
-import { chooseTools } from "./assistant-policy.mjs";
+import { chooseTools, blockedAdvice } from "./assistant-policy.mjs";
 import { DurableObject } from "cloudflare:workers";
 import { SERVICES } from "./public/recovery.js";
 
@@ -113,12 +113,15 @@ async function assistant(body, env, ledger) {
     system.content =
       "You are UndoWeb. Call website_get_transaction with {} once to inspect the current trip and its recovery options.";
   }
-  const result = await env.AI.run(model, {
-    messages: turns,
-    ...(allowed.length ? { tools: allowed } : {}),
-    max_tokens: 384,
-    temperature: 0.1,
-  });
+  const guidance = blockedAdvice(turns);
+  const result = guidance
+    ? { response: guidance }
+    : await env.AI.run(model, {
+        messages: turns,
+        ...(allowed.length ? { tools: allowed } : {}),
+        max_tokens: 384,
+        temperature: 0.1,
+      });
   const answer = result.choices?.[0]?.message ?? result;
   const calls = answer.tool_calls
     ?.filter((entry) =>
