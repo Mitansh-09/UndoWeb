@@ -2,9 +2,19 @@
 
 [Try UndoWeb](https://undoweb.mitansh-09.workers.dev/) · [Agent manifest](https://undoweb.mitansh-09.workers.dev/agent-manifest.json) · [Network](https://undoweb.mitansh-09.workers.dev/undoweb.network.json)
 
-The public trip assistant uses Llama 3.1 8B Instruct Fast through Cloudflare Workers AI. Try **Simulate a failure**, then ask **What happened to my hotel, shuttle and event?** The shared demo allows 100 inference calls per UTC day, subject to Cloudflare availability. One chat turn can make several calls. The booking controls work independently. All reservations are fictional.
+The public trip assistant uses Llama 3.1 8B Instruct Fast through Cloudflare Workers AI. Try **Simulate a failure**, then ask **What happened to my hotel, shuttle and event?** The shared demo allows 100 inference calls per UTC day, subject to Cloudflare availability. The public assistant uses Llama for conversational intent, general replies and optional partner handoffs. Booking facts, totals and action arguments come from the browser's current recovery plan. If inference is unavailable, the dashboard and rule-based trip guidance still work. The booking controls work independently. All reservations are fictional.
 
 A browser-native recovery console and SDK for simulated transactions across independent agentic websites.
+
+## Try a recovery conversation
+
+1. Ask “Simulate a failure” and approve the simulated bookings.
+2. Ask “What happened?” and “How can I recover it?” The shuttle is unresolved, so cancellation and replacement are blocked.
+3. Say “Check booking status” to verify the original request. Ask “How much?” to compare the $276 release with the $324 gallery trip.
+4. Say “Cancel all” and decline the confirmation. The original bookings remain. Then say “Switch to the gallery” and approve the alternative.
+5. Ask “What’s confirmed?” or “How do I download a receipt?”
+
+Only explicit supported commands initiate changes. A bare “yes” does not approve a proposal. Selective cancellation is unsupported. The public Worker reads the transaction once per trip question or command and allows at most one subsequent operation using that snapshot. Local bring-your-own-key models use the browser runtime directly and do not use this Worker policy.
 
 ## Run locally
 Requires Node.js 22 or newer. No npm dependencies.

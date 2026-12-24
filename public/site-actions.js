@@ -5,7 +5,8 @@ function summary() {
   const plan = engine.plan();
   return {
     version,
-    steps: steps.map(({ name, item, status, price, detail }) => ({
+    steps: steps.map(({ name, item, status, price, detail, receipt }) => ({
+      refund: status === "cancelled" ? receipt?.refund : 0,
       name,
       item,
       status,
